@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Auto-Teile-Rechner — Hauptseite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Auto‑Teile Rechner</h1>
+    <div>
+      <a class="btn" href="login.html">🔐 Admin</a>
+      <a class="btn" href="config.html">⚙️ Konfiguration</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Ankauf (wir kaufen vom Kunden)</h2>
+      <div id="buy-list" class="items"></div>
+      <div class="controls">
+        <button id="openPartsBuy" class="btn">Teile auswählen</button>
+        <button id="clearBuy" class="btn ghost">Auswahl löschen</button>
+        <div class="summary">
+          <div>Zwischensumme: <span id="buy-sub">0.00</span> €</div>
+          <div>Gesamt (inkl. MwSt 19%): <strong id="buy-total">0.00</strong> €</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Verkauf (wir verkaufen an Kunden)</h2>
+      <div id="sell-list" class="items"></div>
+      <div class="controls">
+        <button id="openPartsSell" class="btn">Teile auswählen</button>
+        <button id="clearSell" class="btn ghost">Auswahl löschen</button>
+        <div class="summary">
+          <div>Zwischensumme: <span id="sell-sub">0.00</span> €</div>
+          <div>Gesamt (inkl. MwSt 19%): <strong id="sell-total">0.00</strong> €</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Teilen wählen -->
+  <div id="partsModal" class="modal hidden">
+    <div class="modal-inner">
+      <h3>Teile auswählen</h3>
+      <div id="partsContainer" class="parts-list"></div>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn ghost">Abbrechen</button>
+        <button id="modalAdd" class="btn">Hinzufügen</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <small id="status-note">Gespeichert im Browser (LocalStorage). Konfigurationsseite ist geschützt.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
